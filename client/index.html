@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>StockFlow | Modern Inventory Manager</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="header">
+        <h1><i class="fas fa-boxes"></i> StockFlow Inventory</h1>
+        <p>
+          <i class="fas fa-chart-simple"></i> Smart stock tracking • realtime
+          alerts • movement history
+        </p>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- PRODUCT MANAGER CARD -->
+        <div class="card">
+          <h3><i class="fas fa-cube"></i> Product Manager</h3>
+          <form id="productForm">
+            <input type="hidden" id="editProductId" value="" />
+            <div class="form-group">
+              <label><i class="fas fa-tag"></i> Product name *</label>
+              <input
+                type="text"
+                id="productName"
+                placeholder="e.g., Ergonomic Chair"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-layer-group"></i> Current Quantity</label>
+              <input
+                type="number"
+                id="productQuantity"
+                value="0"
+                min="0"
+                step="1"
+              />
+            </div>
+            <div class="form-group">
+              <label
+                ><i class="fas fa-exclamation-triangle"></i> Minimum Stock
+                Threshold</label
+              >
+              <input
+                type="number"
+                id="minQuantity"
+                value="5"
+                min="0"
+                step="1"
+              />
+            </div>
+            <div style="display: flex; gap: 0.7rem; flex-wrap: wrap">
+              <button type="submit" id="saveProductBtn">
+                <i class="fas fa-save"></i> Save Product
+              </button>
+              <button
+                type="button"
+                id="cancelEditBtn"
+                class="btn-secondary btn-sm"
+              >
+                <i class="fas fa-times"></i> Cancel
+              </button>
+            </div>
+          </form>
+          <hr />
+          <div class="form-group">
+            <label><i class="fas fa-arrows-spin"></i> Stock Operation</label>
+            <select id="operationTypeSelect" style="margin-bottom: 8px">
+              <option value="add">➕ Add stock</option>
+              <option value="withdraw">➖ Withdraw stock</option>
+            </select>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
+              <select id="operationProductId" style="flex: 2">
+                <option value="">-- Select Product --</option>
+              </select>
+              <input
+                type="number"
+                id="operationQty"
+                placeholder="Qty"
+                min="1"
+                step="1"
+                style="flex: 1"
+              />
+              <button type="button" id="executeOperationBtn">
+                <i class="fas fa-exchange-alt"></i> Apply
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOVEMENT LOG CARD refined -->
+        <div class="card">
+          <h3><i class="fas fa-history"></i> Recent Movements</h3>
+          <div id="movementsList" class="movement-list">
+            <div style="color: #8ba0aa; text-align: center">
+              <i class="fas fa-clock"></i> No movements yet
+            </div>
+          </div>
+        </div>
+
+        <!-- STATS CARD with better visuals -->
+        <div class="card">
+          <h3><i class="fas fa-chart-line"></i> Stock Overview</h3>
+          <div id="statsInfo">
+            <div class="flex-stats">
+              <span class="stat-label">Total SKUs</span>
+              <span class="stat-number" id="totalProducts">0</span>
+            </div>
+            <div class="flex-stats">
+              <span class="stat-label"
+                ><i class="fas fa-bell"></i> Low Stock items</span
+              >
+              <span
+                class="stat-number"
+                id="lowStockCount"
+                style="font-size: 1.5rem"
+                >0</span
+              >
+            </div>
+            <p
+              style="
+                margin-top: 1rem;
+                font-size: 0.75rem;
+                background: #eef3f7;
+                padding: 0.5rem;
+                border-radius: 1rem;
+              "
+            >
+              <i class="fas fa-shield-alt"></i> Alert when quantity below
+              threshold
+            </p>
+          </div>
+          <button
+            id="clearAllMovementsBtn"
+            class="btn-outline btn-sm"
+            style="margin-top: 0.8rem; width: 100%"
+          >
+            <i class="fas fa-broom"></i> Clear movement log
+          </button>
+        </div>
+      </div>
+
+      <!-- PRODUCTS TABLE refined -->
+      <div class="table-wrapper">
+        <table id="productsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Product Name</th>
+              <th>Quantity</th>
+              <th>Min Stock</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody">
+            <tr>
+              <td colspan="6" style="text-align: center">
+                Loading inventory...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

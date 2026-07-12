@@ -1,0 +1,318 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+body {
+  background: linear-gradient(145deg, #eef2f7 0%, #dfe6ed 100%);
+  min-height: 100vh;
+  padding: 1.8rem 1.5rem;
+}
+
+/* main container */
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* refined header */
+.header {
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+}
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1f3b4c, #2c6e7e);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -0.3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.header p {
+  color: #2c5a6e;
+  margin-top: 0.5rem;
+  font-weight: 500;
+  background: rgba(255, 255, 240, 0.5);
+  display: inline-block;
+  padding: 0.2rem 1rem;
+  border-radius: 40px;
+  backdrop-filter: blur(2px);
+  font-size: 0.9rem;
+}
+
+/* improved card design */
+.dashboard-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  border-radius: 1.8rem;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
+  padding: 1.5rem 1.8rem;
+  flex: 1;
+  min-width: 260px;
+  transition: all 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.97);
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1.3rem;
+  border-left: 5px solid #2c7da0;
+  padding-left: 0.85rem;
+  color: #1e3b44;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #2c6a7a;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+input,
+select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 1.2rem;
+  border: 1px solid #d4e0e8;
+  background: white;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2c7da0;
+  box-shadow: 0 0 0 3px rgba(44, 125, 160, 0.15);
+}
+
+button {
+  background: #2c7da0;
+  border: none;
+  padding: 0.65rem 1.3rem;
+  border-radius: 2rem;
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+button i {
+  font-size: 0.9rem;
+}
+button:hover {
+  background: #1f5e7a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+.btn-secondary {
+  background: #5f6f7e;
+}
+.btn-secondary:hover {
+  background: #3e4e5e;
+}
+.btn-danger {
+  background: #bc5a5c;
+}
+.btn-danger:hover {
+  background: #9e4345;
+}
+.table-wrapper button[data-action="delete"] {
+  background: #d64545;
+}
+.table-wrapper button[data-action="delete"]:hover {
+  background: #b73737;
+}
+.table-wrapper button[data-action="edit"] {
+  background: #6b7280;
+}
+.table-wrapper button[data-action="edit"]:hover {
+  background: #4b5563;
+}
+.btn-sm {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.73rem;
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid #cbdae2;
+  color: #2c6a7a;
+  box-shadow: none;
+}
+.btn-outline:hover {
+  background: #eef3f7;
+  color: #1f4b5e;
+}
+
+/* table modern */
+.table-wrapper {
+  background: white;
+  border-radius: 1.8rem;
+  overflow-x: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e9f0f5;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+th {
+  text-align: left;
+  padding: 1rem 1.2rem;
+  background: #f6fafd;
+  color: #1f5a6e;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.3px;
+}
+td {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid #edf3f8;
+  vertical-align: middle;
+}
+.badge-low {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 1rem;
+  padding: 0.28rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 10px rgba(185, 28, 28, 0.22);
+}
+.badge-ok {
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 1rem;
+  padding: 0.28rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+.action-icons i {
+  font-size: 1.2rem;
+  margin: 0 8px;
+  cursor: pointer;
+  transition: 0.15s;
+  color: #4f7e92;
+}
+.action-icons i:hover {
+  color: #1f4b60;
+  transform: scale(1.12);
+}
+.warning-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.8rem;
+  background: #fff7e5;
+  border-left: 6px solid #e67e22;
+  color: #8a4b0a;
+  padding: 0.9rem 1.4rem;
+  border-radius: 1.2rem;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+  font-weight: 500;
+  max-width: 340px;
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.movement-list {
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 0.75rem;
+  background: #f9fdfe;
+  border-radius: 1.2rem;
+  padding: 0.6rem;
+  border: 1px solid #e2ecf0;
+}
+.movement-item {
+  border-bottom: 1px solid #e6edf2;
+  padding: 0.6rem 0.4rem;
+  font-family: "SF Mono", monospace;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.movement-item i {
+  width: 24px;
+  color: #3c7f94;
+}
+hr {
+  margin: 1rem 0;
+  border: none;
+  height: 1px;
+  background: #dde6ec;
+}
+.stat-number {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #1f5f74;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.flex-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.8rem;
+}
+@media (max-width: 780px) {
+  body {
+    padding: 1rem;
+  }
+  .dashboard-grid {
+    flex-direction: column;
+  }
+  .card {
+    padding: 1.2rem;
+  }
+}
